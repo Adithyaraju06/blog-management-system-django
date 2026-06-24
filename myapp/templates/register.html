@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, Arial, Helvetica, sans-serif;
+            --surface: rgba(255, 255, 255, 0.08);
+            --text: #ffffff;
+            --muted: rgba(255, 255, 255, 0.78);
+            --accent: #d2b8ff;
+            --button-primary: #ffffff;
+            --button-primary-text: #3e1a68;
+            --input-bg: rgba(255, 255, 255, 0.12);
+            --input-border: rgba(255, 255, 255, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.14), transparent 26%),
+                linear-gradient(135deg, #270f38 22%, #3d1d6e 52%, #6f4bbb 100%);
+            color: var(--text);
+        }
+
+        .register-shell {
+            width: min(600px, calc(100% - 40px));
+            padding: 48px 42px;
+            border-radius: 32px;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 28px 100px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(18px);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .register-shell::before,
+        .register-shell::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .register-shell::before {
+            width: 128px;
+            height: 128px;
+            top: -38px;
+            right: -36px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .register-shell::after {
+            width: 92px;
+            height: 92px;
+            bottom: -28px;
+            left: -28px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .heading {
+            margin: 0 0 14px;
+            font-size: clamp(2.4rem, 4vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.05em;
+        }
+
+        .intro {
+            margin: 0 auto 32px;
+            max-width: 480px;
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 18px;
+            margin-top: 16px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: var(--text);
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 18px;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        input:focus {
+            border-color: rgba(210, 184, 255, 0.7);
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 15px 24px;
+            border-radius: 999px;
+            border: none;
+            background: var(--button-primary);
+            color: var(--button-primary-text);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+        }
+
+        .helper-row {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .helper-row a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .symbol-strip {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 1.35rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-shell">
+        <h1 class="heading">Welcome User</h1>
+        <p class="intro">Register your account to gain secure access. Complete the form below to create your profile and continue with a streamlined experience.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div>
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" placeholder="Enter your full name" required>
+                </div>
+                <div>
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="Enter your email address" required>
+                </div>
+                <div>
+                    <label for="phone">Phone</label>
+                    <input id="phone" name="phone" type="text" placeholder="Enter your phone number" required>
+                </div>
+                <div>
+                    <label for="place">Place</label>
+                    <input id="place" name="place" type="text" placeholder="Enter your location" required>
+                </div>
+                <div>
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" placeholder="Choose a username" required>
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="Create a password" required>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">Register</button>
+        </form>
+
+        <div class="helper-row">
+            <span>Already registered?</span>
+            <a href="{% url 'login_view' %}">Login here</a>
+        </div>
+
+        <div class="symbol-strip">✨ · 🔐 · 🚀</div>
+    </div>
+</body>
+</html>

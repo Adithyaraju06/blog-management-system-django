@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Blogs</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, Arial, Helvetica, sans-serif;
+            --surface: rgba(255, 255, 255, 0.08);
+            --surface-strong: rgba(255, 255, 255, 0.14);
+            --text: #ffffff;
+            --muted: rgba(255, 255, 255, 0.75);
+            --accent: #d2b8ff;
+            --border: rgba(255, 255, 255, 0.12);
+            --shadow: rgba(0, 0, 0, 0.30);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 24%),
+                linear-gradient(135deg, #210b29 22%, #33134f 52%, #5a3d99 100%);
+            color: var(--text);
+        }
+
+        .page-shell {
+            width: min(1200px, calc(100% - 40px));
+            margin: 32px auto 48px;
+            padding: 36px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            box-shadow: 0 28px 80px var(--shadow);
+            backdrop-filter: blur(18px);
+        }
+
+        .page-shell::before,
+        .page-shell::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .page-title {
+            margin: 0 0 10px;
+            font-size: clamp(2rem, 3vw, 3rem);
+            letter-spacing: -0.05em;
+            line-height: 1.05;
+        }
+
+        .page-subtitle {
+            margin: 0 0 30px;
+            color: var(--muted);
+            max-width: 760px;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .blog-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .blog-card {
+            display: grid;
+            grid-template-columns: minmax(220px, 320px) 1fr;
+            gap: 24px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+            overflow: hidden;
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .blog-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .blog-header {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .blog-title {
+            margin: 0;
+            font-size: 1.55rem;
+            line-height: 1.1;
+        }
+
+        .blog-meta {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .blog-excerpt {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .blog-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.93rem;
+        }
+
+        .blog-category {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            font-weight: 600;
+            display: inline-flex;
+        }
+
+        .empty-state {
+            padding: 32px;
+            text-align: center;
+            border: 1px dashed rgba(255, 255, 255, 0.25);
+            border-radius: 24px;
+            color: var(--muted);
+            font-size: 1.05rem;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        @media (max-width: 820px) {
+            .blog-card {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-card img {
+                max-height: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page-shell">
+        <header>
+            <h1 class="page-title">All Blog Posts</h1>
+            <p class="page-subtitle">Browse the latest articles and updates from our contributors. Each post is presented in a clean, modern layout so you can read with clarity and confidence.</p>
+        </header>
+
+        {% if blogs %}
+            <section class="blog-grid">
+                {% for blog in blogs %}
+                    <article class="blog-card">
+                        <img src="{{ blog.image.url }}" alt="{{ blog.title }}" />
+                        <div class="blog-info">
+                            <div class="blog-header">
+                                <h2 class="blog-title">{{ blog.title }}</h2>
+                                <p class="blog-meta">Posted on {{ blog.created_at|date:'F j, Y' }}</p>
+                            </div>
+                            <p class="blog-excerpt">{{ blog.content|truncatechars:260 }}</p>
+                            <div class="blog-footer">
+                                <span class="blog-category">User Story</span>
+                                <span>Read time: {{ blog.content|wordcount|add:1 }} min</span>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <div class="empty-state">
+                No blog posts are available right now. Check back later for fresh content.
+            </div>
+        {% endif %}
+    </main>
+</body>
+</html>

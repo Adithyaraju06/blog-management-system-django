@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blogs</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, Arial, Helvetica, sans-serif;
+            --surface: rgba(255, 255, 255, 0.08);
+            --surface-strong: rgba(255, 255, 255, 0.14);
+            --text: #ffffff;
+            --muted: rgba(255, 255, 255, 0.78);
+            --accent: #d2b8ff;
+            --button-primary: #ffffff;
+            --button-primary-text: #3e1a68;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.14), transparent 26%),
+                linear-gradient(135deg, #270f38 22%, #3d1d6e 52%, #6f4bbb 100%);
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            position: relative;
+            width: 100%;
+            padding: 44px 42px 36px;
+            border-radius: 32px;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 28px 100px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(18px);
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .header-section::before,
+        .header-section::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .header-section::before {
+            width: 148px;
+            height: 148px;
+            top: -52px;
+            right: -40px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .header-section::after {
+            width: 96px;
+            height: 96px;
+            bottom: -34px;
+            left: -32px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            flex: 1;
+        }
+
+        .add-blog-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: var(--button-primary);
+            color: var(--button-primary-text);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .add-blog-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+        }
+
+        .blogs-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .blog-card {
+            position: relative;
+            padding: 32px;
+            border-radius: 24px;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(18px);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+        }
+
+        .blog-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .blog-image {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .blog-title {
+            margin: 0 0 12px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #f5f3ff;
+        }
+
+        .blog-content {
+            margin: 0 0 24px;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .blog-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-edit {
+            background: rgba(210, 184, 255, 0.2);
+            color: var(--accent);
+            border: 1px solid rgba(210, 184, 255, 0.4);
+        }
+
+        .btn-edit:hover {
+            background: rgba(210, 184, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .btn-delete {
+            background: rgba(255, 100, 100, 0.2);
+            color: #ff8080;
+            border: 1px solid rgba(255, 100, 100, 0.4);
+        }
+
+        .btn-delete:hover {
+            background: rgba(255, 100, 100, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 40px;
+            color: var(--muted);
+        }
+
+        .empty-state h2 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            color: #f5f3ff;
+        }
+
+        .empty-state p {
+            margin: 0 0 24px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <div class="header-content">
+                <h1>My Blog Posts</h1>
+                <a class="add-blog-btn" href="{% url 'add_blog' %}">
+                    <span>✍️</span>
+                    Add New Blog
+                </a>
+            </div>
+        </div>
+
+        <div class="blogs-grid">
+            {% if blogs %}
+                {% for blog in blogs %}
+                    <div class="blog-card">
+                        {% if blog.image %}
+                            <img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="blog-image">
+                        {% endif %}
+                        <h2 class="blog-title">{{ blog.title }}</h2>
+                        <p class="blog-content">{{ blog.content }}</p>
+                        <div class="blog-actions">
+                            <a class="btn-edit" href="{% url 'edit_blog' blog.id %}">✏️ Edit</a>
+                            <a class="btn-delete" href="{% url 'delete_blog' blog.id %}">🗑️ Delete</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <h2>No Blog Posts Yet</h2>
+                    <p>You haven't created any blog posts. Get started by clicking the "Add New Blog" button above to share your first story.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
